@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+    <h2>{{ quiz.title }} - Result</h2>
+
+    <p>Your Score: <b>{{ my_result.score }}</b> / {{ total_questions }}</p>
+    <p>Your Position: <b>{{ position }}</b></p>
+
+    <h3>Leaderboard</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Score</th>
+        </tr>
+        {% for r in all_results %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ r.participant.name }}</td>
+                <td>{{ r.score }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+</body>
+</html>

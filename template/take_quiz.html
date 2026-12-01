@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ quiz.title }}</title>
+</head>
+<body>
+    <h2>{{ quiz.title }}</h2>
+    <p>{{ quiz.description }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for question in questions %}
+            <p><b>{{ forloop.counter }}. {{ question.question }}</b></p>
+
+            {% for option in options %}
+                {% if option.question == question %}
+                    <input type="radio" name="question_{{ question.id }}" value="{{ option.id }}" required>
+                    {{ option.option }}<br>
+                {% endif %}
+            {% endfor %}
+
+            <br>
+        {% endfor %}
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+</body>
+</html>

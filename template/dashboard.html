@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Welcome, {{ participant.name }}</h2>
+    <p>
+        <a href="{% url 'participant_info' %}">Edit Profile</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+
+    <h3>Available Quizzes</h3>
+    {% if quizzes %}
+        <ul>
+            {% for quiz in quizzes %}
+                <li>
+                    <b>{{ quiz.title }}</b> - {{ quiz.description }}
+                    <a href="/quiz/{{ quiz.id }}/">Participate</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No quiz available right now.</p>
+    {% endif %}
+
+    <h3>My Results</h3>
+    {% if results %}
+        <table border="1" cellpadding="5">
+            <tr>
+    <th>Quiz</th>
+    <th>Score</th>
+    <th>Details</th>
+</tr>
+{% for result in results %}
+    <tr>
+        <td>{{ result.quiz.title }}</td>
+        <td>{{ result.score }}</td>
+        <td><a href="{% url 'result' result.quiz.id %}">View Position</a></td>
+    </tr>
+{% endfor %}
+        </table>
+    {% else %}
+        <p>You have not participated in any quiz yet.</p>
+    {% endif %}
+</body>
+</html>
